@@ -330,7 +330,7 @@ RSpec.describe OrderProcessor do
   end
 
   it 'service object maintains proper state throughout operations' do
-    initial_state = processor.instance_variables.map { |var| [var, processor.instance_variable_get(var)] }.to_h
+    processor.instance_variables.map { |var| [var, processor.instance_variable_get(var)] }.to_h
 
     processor.process!
 

@@ -270,7 +270,7 @@ RSpec.describe 'Full E2E Shopping Experience' do
   end
 
   it 'premium categories are identified correctly' do
-    expensive_shoe = Shoe.new(brand: 'Luxury', model: 'Premium', price: 500.0, category_id: athletic_category.id)
+    Shoe.new(brand: 'Luxury', model: 'Premium', price: 500.0, category_id: athletic_category.id)
 
     expect(athletic_category.premium?).to be true
   end
@@ -411,8 +411,8 @@ RSpec.describe 'Full E2E Shopping Experience' do
 
   it 'complex discount scenarios work correctly' do
     # Stackable discounts
-    discount1 = Discount.new(code: 'FIRST10', percentage: 10)
-    discount2 = Discount.new(code: 'EXTRA5', percentage: 5)
+    Discount.new(code: 'FIRST10', percentage: 10)
+    Discount.new(code: 'EXTRA5', percentage: 5)
 
     order = Order.new(customer_id: customer.id, shoes: [nike_shoe])
     processor = OrderProcessor.new(order)
@@ -517,7 +517,7 @@ RSpec.describe 'Full E2E Shopping Experience' do
 
     # Multiple orders, reviews, inventory operations
     customers.each do |customer|
-      order = Order.new(customer_id: customer.id, shoes: [nike_shoe, adidas_shoe])
+      Order.new(customer_id: customer.id, shoes: [nike_shoe, adidas_shoe])
       Review.new(customer_id: customer.id, shoe_id: nike_shoe.id, rating: rand(1..5), comment: 'Stress test')
       Inventory.add_stock(nike_shoe, 1)
     end

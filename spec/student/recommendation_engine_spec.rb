@@ -271,7 +271,7 @@ RSpec.describe RecommendationEngine do
 
   it 'trending calculation considers both rating and recency' do
     # Recent high-rated review
-    recent_review = Review.new(customer_id: customer.id, shoe_id: shoe1.id, rating: 5, comment: 'Recent great!')
+    Review.new(customer_id: customer.id, shoe_id: shoe1.id, rating: 5, comment: 'Recent great!')
 
     # Old high-rated review
     old_review = Review.new(customer_id: customer2.id, shoe_id: shoe2.id, rating: 5, comment: 'Old great!')
@@ -285,7 +285,7 @@ RSpec.describe RecommendationEngine do
     # Create realistic purchase patterns
     10.times { Order.new(customer_id: customer.id, shoes: [shoe1]) }
     5.times { Order.new(customer_id: customer2.id, shoes: [shoe2]) }
-    1.times { Order.new(customer_id: customer.id, shoes: [shoe3]) }
+    Order.new(customer_id: customer.id, shoes: [shoe3])
 
     global_recs = RecommendationEngine.global_recommendations(limit: 3)
     expect(global_recs.first).to eq(shoe1) # Most purchased

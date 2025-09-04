@@ -48,7 +48,7 @@ RSpec.describe 'Customer-Order Integration' do
   it 'customer.frequent_shopper? works based on order count' do
     expect(customer.frequent_shopper?).to be false
 
-    5.times { |i| Order.new(customer_id: customer.id, shoes: [shoe1]) }
+    5.times { |_| Order.new(customer_id: customer.id, shoes: [shoe1]) }
 
     expect(customer.frequent_shopper?).to be true
   end
@@ -127,7 +127,7 @@ RSpec.describe 'Customer-Order Integration' do
 
   it 'order totals with discounts affect customer total_spent' do
     discount = Discount.new(code: 'SAVE10', percentage: 10)
-    order = Order.new(customer_id: customer.id, shoes: [shoe1], discount_code: discount.code)
+    Order.new(customer_id: customer.id, shoes: [shoe1], discount_code: discount.code)
 
     expected_spent = shoe1.price * 0.9
     expect(customer.total_spent).to eq(expected_spent)
@@ -220,7 +220,7 @@ RSpec.describe 'Customer-Order Integration' do
   it 'customers can have orders in different statuses' do
     order1 = Order.new(customer_id: customer.id, shoes: [shoe1])
     order2 = Order.new(customer_id: customer.id, shoes: [shoe2])
-    order3 = Order.new(customer_id: customer.id, shoes: [shoe3])
+    Order.new(customer_id: customer.id, shoes: [shoe3])
 
     order1.ship!
     order2.cancel!
@@ -252,7 +252,7 @@ RSpec.describe 'Customer-Order Integration' do
   end
 
   it 'cancelled orders don\'t affect customer metrics' do
-    order1 = Order.new(customer_id: customer.id, shoes: [shoe1])
+    Order.new(customer_id: customer.id, shoes: [shoe1])
     order2 = Order.new(customer_id: customer.id, shoes: [shoe2])
 
     order2.cancel!
@@ -325,7 +325,7 @@ RSpec.describe 'Customer-Order Integration' do
 
   it 'customer-order relationships handle edge cases' do
     # Customer with many orders
-    10.times { |i| Order.new(customer_id: customer.id, shoes: [shoe1]) }
+    10.times { |_| Order.new(customer_id: customer.id, shoes: [shoe1]) }
 
     expect(customer.orders.length).to eq(10)
     expect(customer.total_orders).to eq(10)
