@@ -42,7 +42,7 @@ RSpec.describe 'Shoe-Category Integration' do
   # 5. [MEDIUM] expect that removing a shoe updates the category's shoe_count (Change Matchers, State Changes, Integration Testing)
   it "removing a shoe updates the category's shoe_count" do
     shoe1 = Shoe.new(brand: 'Nike', model: 'Air Max', size: 10, category_id: category.id)
-    shoe2 = Shoe.new(brand: 'Adidas', model: 'Stan Smith', size: 9, category_id: category.id)
+    Shoe.new(brand: 'Adidas', model: 'Stan Smith', size: 9, category_id: category.id)
 
     initial_count = category.shoe_count
     Shoe.all.delete(shoe1)
@@ -52,7 +52,7 @@ RSpec.describe 'Shoe-Category Integration' do
   # 6. [MEDIUM] expect that changing a shoe's price updates category's average_shoe_price (Change Matchers, State Changes, Integration Testing)
   it "changing a shoe's price updates category's average_shoe_price" do
     shoe1 = Shoe.new(brand: 'Nike', model: 'Air Max', size: 10, price: 100.0, category_id: category.id)
-    shoe2 = Shoe.new(brand: 'Adidas', model: 'Stan Smith', size: 9, price: 100.0, category_id: category.id)
+    Shoe.new(brand: 'Adidas', model: 'Stan Smith', size: 9, price: 100.0, category_id: category.id)
 
     expect(category.average_shoe_price).to eq(100.0)
     shoe1.price = 200.0
@@ -160,13 +160,15 @@ RSpec.describe 'Shoe-Category Integration' do
 
   # 18. [MEDIUM] expect that shoes with different prices affect category averages correctly (Basic Expectations, Numeric Matchers, Complex Logic)
   it 'shoes with different prices affect category averages correctly' do
-    shoe1 = Shoe.new(brand: 'Nike', model: 'Model1', price: 100.0, category_id: category.id)
-    shoe2 = Shoe.new(brand: 'Adidas', model: 'Model2', price: 120.0, category_id: category.id)
-    shoe3 = Shoe.new(brand: 'Puma', model: 'Model3', price: 130.0, category_id: category.id)
+    Shoe.new(brand: 'Nike', model: 'Model1', price: 100.0, category_id: category.id)
+    Shoe.new(brand: 'Adidas', model: 'Model2', price: 120.0, category_id: category.id)
+    Shoe.new(brand: 'Puma', model: 'Model3', price: 130.0, category_id: category.id)
 
     expected_average = (100.0 + 120.0 + 130.0) / 3
     expect(category.average_shoe_price).to be_within(0.01).of(expected_average)
-  end # 19. [MEDIUM] expect that adding shoes to category updates popular? status (Change Matchers, Predicate Matchers, State Changes)
+  end
+
+  # 19. [MEDIUM] expect that adding shoes to category updates popular? status (Change Matchers, Predicate Matchers, State Changes)
   it 'adding shoes to category updates popular? status' do
     expect(category.popular?).to be false
 
