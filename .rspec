@@ -1,0 +1,4 @@
+--require spec_helper
+--color
+--format documentation
+--pattern 'spec/meta/**/*_spec.rb,spec/meta/**/*_meta.rb'
