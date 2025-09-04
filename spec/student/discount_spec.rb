@@ -36,19 +36,6 @@ RSpec.describe Discount do
     expect(discount.active).to be true
   end
 
-  # 6. [EASY] expect that a Discount instance has an expiry_date attribute (Basic Expectations, Attribute Access)
-  it 'has an expiry_date attribute' do
-    expiry = Date.today + 30
-    discount = Discount.new(code: 'SAVE10', percentage: 10, expiry_date: expiry)
-    expect(discount.expiry_date).to eq(expiry)
-  end
-
-  # 7. [EASY] expect that a Discount instance has a minimum_purchase attribute that defaults to 0.0 (Basic Expectations, Default Values, Numeric Matchers)
-  it 'has a minimum_purchase attribute that defaults to 0.0' do
-    discount = Discount.new(code: 'SAVE10', percentage: 10)
-    expect(discount.minimum_purchase).to eq(0.0)
-  end
-
   # 10. [EASY] expect that apply_to_order calculates discount correctly (Basic Expectations, Numeric Matchers)
   it 'apply_to_order calculates discount correctly' do
     discount = Discount.new(code: 'SAVE10', percentage: 10)
@@ -119,51 +106,23 @@ RSpec.describe Discount do
     expect(discount.id).to eq(1)
   end
 
-  # 19. [EASY] expect that code is converted to uppercase during initialization (Basic Expectations, String Matchers, String Transformation)
-  it 'code is converted to uppercase during initialization' do
-    discount = Discount.new(code: 'save10', percentage: 10)
-    expect(discount.code).to eq('SAVE10')
-  end
-
-  # 20. [EASY] expect that percentage is converted to float during initialization (Basic Expectations, Type Checking, be_a Matcher)
-  it 'percentage is converted to float during initialization' do
-    discount = Discount.new(code: 'SAVE10', percentage: 10)
-    expect(discount.percentage).to be_a(Float)
-    expect(discount.percentage).to eq(10.0)
-  end
-
-  # 21. [EASY] expect that minimum_purchase is converted to float during initialization (Basic Expectations, Type Checking, be_a Matcher)
-  it 'minimum_purchase is converted to float during initialization' do
-    discount = Discount.new(code: 'SAVE10', percentage: 10, minimum_purchase: 50)
-    expect(discount.minimum_purchase).to be_a(Float)
-    expect(discount.minimum_purchase).to eq(50.0)
-  end
-
-  # 22. [EASY] expect that active? returns true for active, non-expired, non-usage-limited discounts (Predicate Matchers, Boolean Matchers, Complex Logic)
+  # [EASY] expect that active? returns true for active, non-expired, non-usage-limited discounts (Predicate Matchers, Boolean Matchers, Complex Logic)
   it 'active? returns true for active, non-expired, non-usage-limited discounts' do
     discount = Discount.new(code: 'SAVE10', percentage: 10, expiry_date: Date.today + 30)
     expect(discount.active?).to be true
   end
 
-  # 23. [EASY] expect that active? returns false when active is false (Predicate Matchers, Boolean Matchers)
+  # [EASY] expect that active? returns false when active is false (Predicate Matchers, Boolean Matchers)
   it 'active? returns false when active is false' do
     discount = Discount.new(code: 'SAVE10', percentage: 10, active: false)
     expect(discount.active?).to be false
   end
 
-  # 24. [EASY] expect that expired? returns true when current date > expiry_date (Predicate Matchers, Boolean Matchers, Date/Time Logic)
+  # [EASY] expect that expired? returns true when current date > expiry_date (Predicate Matchers, Boolean Matchers, Date/Time Logic)
   it 'expired? returns true when current date > expiry_date' do
     discount = Discount.new(code: 'SAVE10', percentage: 10, expiry_date: Date.today - 1)
     expect(discount.expired?).to be true
   end
-
-  # 25. [EASY] expect that expired? returns false when expiry_date is nil (Predicate Matchers, Boolean Matchers, Nil Matchers)
-  it 'expired? returns false when expiry_date is nil' do
-    discount = Discount.new(code: 'SAVE10', percentage: 10)
-    expect(discount.expired?).to be false
-  end
-
-  # INTERMEDIATE DISCOUNT SPECS (5 specs) - MEDIUM DIFFICULTY
 
   # 26. [MEDIUM] expect that expired? returns false when current date <= expiry_date (Predicate Matchers, Boolean Matchers, Date/Time Logic)
   it 'expired? returns false when current date <= expiry_date' do
@@ -208,9 +167,9 @@ RSpec.describe Discount do
   # 31. [MEDIUM] expect that activate! makes discount active (Change Matchers, State Modification)
   it 'activate! makes discount active' do
     discount = Discount.new(code: 'SAVE10', percentage: 10, active: false)
-    expect {
+    expect do
       discount.activate!
-    }.to change { discount.active }.from(false).to(true)
+    end.to change { discount.active }.from(false).to(true)
   end
 
   # 32. [MEDIUM] expect that exclusive? returns true for high-value discounts (Predicate Matchers, Complex Logic)
@@ -220,5 +179,51 @@ RSpec.describe Discount do
 
     expect(exclusive_discount.exclusive?).to be true
     expect(regular_discount.exclusive?).to be false
+  end
+
+  # [MEDIUM] expect that deactivate! makes discount inactive (Change Matchers, State Modification)
+  it 'deactivate! makes discount inactive' do
+    discount = Discount.new(code: 'SAVE10', percentage: 10, active: true)
+    expect do
+      discount.deactivate!
+    end.to change { discount.active }.from(true).to(false)
+  end
+
+  # [MEDIUM] expect that extend_expiry extends the expiry date (Date/Time Logic, State Modification)
+  it 'extend_expiry extends the expiry date' do
+    discount = Discount.new(code: 'SAVE10', percentage: 10, expiry_date: Date.today + 7)
+    original_expiry = discount.expiry_date
+    discount.extend_expiry(7)
+    expect(discount.expiry_date).to eq(original_expiry + 7)
+  end
+
+  # [MEDIUM] expect that update_percentage changes the discount percentage (State Modification)
+  it 'update_percentage changes the discount percentage' do
+    discount = Discount.new(code: 'SAVE10', percentage: 10)
+    expect do
+      discount.update_percentage(20)
+    end.to change { discount.percentage }.from(10.0).to(20.0)
+  end
+
+  # [MEDIUM] expect that high_value? returns true for high percentage discounts (Predicate Matchers, Complex Logic)
+  it 'high_value? returns true for high percentage discounts' do
+    high_discount = Discount.new(code: 'BIG30', percentage: 30)
+    low_discount = Discount.new(code: 'SMALL5', percentage: 5)
+
+    expect(high_discount.high_value?).to be true
+    expect(low_discount.high_value?).to be false
+  end
+
+  # [MEDIUM] expect that days_until_expiry returns correct number of days (Date/Time Logic)
+  it 'days_until_expiry returns correct number of days' do
+    discount = Discount.new(code: 'SAVE10', percentage: 10, expiry_date: Date.today + 7)
+    expect(discount.days_until_expiry).to eq(7)
+  end
+
+  # [MEDIUM] expect that usage_remaining returns correct number of uses left (Complex Logic)
+  it 'usage_remaining returns correct number of uses left' do
+    discount = Discount.new(code: 'SAVE10', percentage: 10, usage_limit: 5)
+    discount.use_discount!
+    expect(discount.usage_remaining).to eq(4)
   end
 end

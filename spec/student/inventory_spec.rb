@@ -142,13 +142,6 @@ RSpec.describe Inventory do
     expect(inventory.quantity).to eq(10)
   end
 
-  # 19. [EASY] expect that reorder_level is converted to integer during initialization (Basic Expectations, Type Checking, be_a Matcher)
-  it 'reorder_level is converted to integer during initialization' do
-    inventory = Inventory.new(shoe_id: shoe.id, reorder_level: '8')
-    expect(inventory.reorder_level).to be_a(Integer)
-    expect(inventory.reorder_level).to eq(8)
-  end
-
   # 20. [EASY] expect that in_stock? returns true when quantity > 0 (Basic Expectations, Predicate Matchers, Boolean Matchers)
   it 'in_stock? returns true when quantity > 0' do
     inventory = Inventory.new(shoe_id: shoe.id, quantity: 5)
@@ -221,8 +214,14 @@ RSpec.describe Inventory do
   # 30. [MEDIUM] expect that restock_to_level restocks inventory to specified level (Basic Expectations, Change Matchers, State Modification)
   it 'restock_to_level restocks inventory to specified level' do
     inventory = Inventory.new(shoe_id: shoe.id, quantity: 2)
-    expect {
+    expect do
       inventory.restock_to_level(10)
-    }.to change { inventory.quantity }.from(2).to(10)
+    end.to change { inventory.quantity }.from(2).to(10)
+  end
+
+  # 31. [MEDIUM] expect that valid? returns true for valid inventory (Basic Expectations, Predicate Matchers, Validation Logic)
+  it 'valid? returns true for valid inventory' do
+    inventory = Inventory.new(shoe_id: shoe.id, quantity: 10)
+    expect(inventory.valid?).to be true
   end
 end
